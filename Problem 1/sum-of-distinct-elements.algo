@@ -1,0 +1,39 @@
+ALGORITHM sum_of_distinct_elements
+VAR
+    set1 : ARRAY[4] OF INTEGER := [3, 1, 7, 9];
+    set2 : ARRAY[5] OF INTEGER := [2, 4, 1, 9, 3];
+    sum, a, b : INTEGER;
+    found : BOOLEAN;
+BEGIN
+    sum := 0;
+
+    // Step 1: Addition of elements from the first which is set1 that are not in he second set which is set2
+    FOR a FROM 0 TO LENGTH(set1) - 1 DO
+        found := FALSE;
+        FOR b FROM 0 TO LENGTH(set2) - 1 DO
+            IF set1[a] = set2[b] THEN
+                found := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+        IF found = FALSE THEN
+            sum := sum + set1[a];
+        END_IF
+    END_FOR
+
+    // Step 2: Addition of  elements from the second set which is  set2 that are not in the first set which is  set1
+    FOR a FROM 0 TO LENGTH(set2) - 1 DO
+        found := FALSE;
+        FOR b FROM 0 TO LENGTH(set1) - 1 DO
+            IF set2[a] = set1[b] THEN
+                found := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+        IF found = FALSE THEN
+            sum := sum + set2[a];
+        END_IF
+    END_FOR
+
+    Write("Sum of distinct elements = ", sum);
+END

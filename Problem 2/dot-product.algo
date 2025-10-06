@@ -1,0 +1,101 @@
+// PROJECT 2: DOT PRODUCT USING PROCEDURE
+// ---------------------------------------
+
+PROCEDURE dot_product(v1: ARRAY OF REAL, v2: ARRAY OF REAL, n: INTEGER, VAR ps: REAL)
+VAR
+    a: INTEGER
+BEGIN
+    ps := 0
+    FOR a FROM 0 TO n-1 DO
+        ps := ps + (v1[a] * v2[a])
+    END_FOR
+END_PROCEDURE
+
+
+// The MAIN ALGORITHM
+VAR
+    n, pair, a: INTEGER
+    v1, v2: ARRAY[100] OF REAL
+    ps: REAL
+BEGIN
+    Write("Enter number of vector pairs: ")
+    Read(pair)
+
+    FOR a FROM 1 TO pair DO
+        Write("Enter dimension (n) for pair ", a, ": ")
+        Read(n)
+
+        // Input first vector v1
+        Write("Enter ", n, " elements for vector v1: ")
+        FOR b FROM 0 TO n-1 DO
+            Read(v1[b])
+        END_FOR
+
+        // Input second vector v2
+        Write("Enter ", n, " elements for vector v2: ")
+        FOR b FROM 0 TO n-1 DO
+            Read(v2[b])
+        END_FOR
+
+        // Call procedure to compute dot product
+        dot_product(v1, v2, n, ps)
+
+        // Check its orthogonality
+        IF ps = 0 THEN
+            Write("Vectors ", a, " are orthogonal.")
+        ELSE
+            Write("Vectors ", a, " are not orthogonal. Dot Product = ", ps)
+        END_IF
+    END_FOR
+END
+
+
+
+// PROJECT 2 (MODIFIED): DOT PRODUCT USING FUNCTION
+// ------------------------------------------------
+
+FUNCTION dot_product(v1: ARRAY OF REAL, v2: ARRAY OF REAL, n: INTEGER) : REAL
+VAR
+    a: INTEGER
+    ps: REAL
+BEGIN
+    ps := 0
+    FOR a FROM 0 TO n-1 DO
+        ps := ps + (v1[a] * v2[a])
+    END_FOR
+    RETURN ps
+END_FUNCTION
+
+
+// MAIN ALGORITHM (Exactly same as before)
+VAR
+    n, pair, a, b: INTEGER
+    v1, v2: ARRAY[100] OF REAL
+    ps: REAL
+BEGIN
+    Write("Enter number of vector pairs: ")
+    Read(pair)
+
+    FOR a FROM 1 TO pair DO
+        Write("Enter dimension (n) for pair ", a, ": ")
+        Read(n)
+
+        Write("Enter ", n, " elements for vector v1: ")
+        FOR b FROM 0 TO n-1 DO
+            Read(v1[b])
+        END_FOR
+
+        Write("Enter ", n, " elements for vector v2: ")
+        FOR b FROM 0 TO n-1 DO
+            Read(v2[b])
+        END_FOR
+
+        ps := dot_product(v1, v2, n)
+
+        IF ps = 0 THEN
+            Write("Vectors ", a, " are orthogonal.")
+        ELSE
+            Write("Vectors ", a, " are not orthogonal. Dot Product = ", ps)
+        END_IF
+    END_FOR
+END
